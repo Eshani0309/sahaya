@@ -1,0 +1,265 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAHAYA - Governance Assistant</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+}
+
+header {
+    background: #173b63;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.container {
+    max-width: 750px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 12px #0002;
+}
+
+select {
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 15px;
+    border-radius: 6px;
+}
+
+#chatbox {
+    height: 350px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.message {
+    padding: 11px;
+    margin: 10px 0;
+    border-radius: 8px;
+    max-width: 85%;
+    line-height: 1.5;
+}
+
+.user {
+    background: #dcecff;
+    margin-left: auto;
+}
+
+.bot {
+    background: #e8f3e9;
+}
+
+.input-area {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    background: #173b63;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #245889;
+}
+
+.note {
+    font-size: 12px;
+    color: #666;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SAHAYA</h1>
+    <p>Multilingual Cooperative Governance
+    and Legal Assistance Chatbot</p>
+</header>
+
+<div class="container">
+
+    <h3>How can I help you?</h3>
+
+    <label>Select Language:</label>
+
+    <select id="language">
+        <option value="en">English</option>
+        <option value="kn">Kannada</option>
+        <option value="hi">Hindi</option>
+    </select>
+
+    <div id="chatbox">
+        <div class="message bot">
+            Hello! Welcome to SAHAYA.
+            Ask me about cooperative governance,
+            member rights, elections or legal procedures.
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="question"
+        placeholder="Type your question here..."
+        onkeydown="if(event.key==='Enter') sendMessage()">
+
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <p class="note">
+        Disclaimer: SAHAYA provides general educational
+        information, not professional legal advice.
+        Laws vary by jurisdiction.
+    </p>
+
+</div>
+
+<script>
+
+const responses = {
+
+en: {
+    welcome: "Welcome to SAHAYA! How can I assist you?",
+    rights: "Cooperative society members generally have rights such as participating in meetings, voting according to applicable rules, accessing permitted records and raising concerns.",
+    election: "Cooperative society elections should follow the applicable cooperative law, society bylaws and prescribed election procedures.",
+    governance: "Cooperative governance involves democratic decision-making, transparency, accountability and participation of members.",
+    complaint: "You can raise a complaint with the society's managing committee or the appropriate cooperative authority, following the applicable procedure.",
+    meeting: "General meetings allow members to discuss important matters, review activities and participate in decisions.",
+    fallback: "I could not identify your question. Please ask about member rights, elections, governance, meetings or complaints."
+},
+
+kn: {
+    welcome: "ಸಹಾಯಕ್ಕೆ ಸ್ವಾಗತ! ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?",
+    rights: "ಸಹಕಾರ ಸಂಘದ ಸದಸ್ಯರಿಗೆ ಸಭೆಗಳಲ್ಲಿ ಭಾಗವಹಿಸುವುದು, ಅನ್ವಯಿಸುವ ನಿಯಮಗಳ ಪ್ರಕಾರ ಮತದಾನ ಮಾಡುವುದು ಮತ್ತು ತಮ್ಮ ಅಭಿಪ್ರಾಯಗಳನ್ನು ತಿಳಿಸುವ ಹಕ್ಕುಗಳಿರಬಹುದು.",
+    election: "ಸಹಕಾರ ಸಂಘದ ಚುನಾವಣೆಗಳು ಅನ್ವಯಿಸುವ ಕಾನೂನು ಮತ್ತು ಸಂಘದ ಉಪನಿಯಮಗಳ ಪ್ರಕಾರ ನಡೆಯಬೇಕು.",
+    governance: "ಸಹಕಾರ ಸಂಘದ ಆಡಳಿತದಲ್ಲಿ ಪಾರದರ್ಶಕತೆ, ಹೊಣೆಗಾರಿಕೆ ಮತ್ತು ಸದಸ್ಯರ ಭಾಗವಹಿಸುವಿಕೆ ಮುಖ್ಯವಾಗಿದೆ.",
+    complaint: "ನೀವು ಸಂಘದ ಆಡಳಿತ ಮಂಡಳಿಗೆ ಅಥವಾ ಸಂಬಂಧಿತ ಸಹಕಾರ ಇಲಾಖೆಗೆ ನಿಯಮಾನುಸಾರ ದೂರು ಸಲ್ಲಿಸಬಹುದು.",
+    meeting: "ಸಾಮಾನ್ಯ ಸಭೆಯಲ್ಲಿ ಸದಸ್ಯರು ಪ್ರಮುಖ ವಿಷಯಗಳನ್ನು ಚರ್ಚಿಸಿ ನಿರ್ಧಾರಗಳಲ್ಲಿ ಭಾಗವಹಿಸಬಹುದು.",
+    fallback: "ದಯವಿಟ್ಟು ಸದಸ್ಯರ ಹಕ್ಕುಗಳು, ಚುನಾವಣೆ, ಆಡಳಿತ, ಸಭೆ ಅಥವಾ ದೂರುಗಳ ಬಗ್ಗೆ ಪ್ರಶ್ನಿಸಿ."
+},
+
+hi: {
+    welcome: "सहायता में आपका स्वागत है! मैं आपकी कैसे मदद कर सकता हूँ?",
+    rights: "सहकारी समिति के सदस्यों को बैठकों में भाग लेने, लागू नियमों के अनुसार मतदान करने और अपनी राय रखने का अधिकार हो सकता है।",
+    election: "सहकारी समिति के चुनाव संबंधित कानून और समिति के उपनियमों के अनुसार होने चाहिए।",
+    governance: "सहकारी शासन में पारदर्शिता, जवाबदेही और सदस्यों की भागीदारी महत्वपूर्ण है।",
+    complaint: "आप निर्धारित प्रक्रिया के अनुसार समिति की प्रबंधन समिति या संबंधित सहकारी विभाग में शिकायत दर्ज कर सकते हैं।",
+    meeting: "सामान्य बैठक में सदस्य महत्वपूर्ण मुद्दों पर चर्चा करते हैं और निर्णय लेने में भाग लेते हैं।",
+    fallback: "कृपया सदस्य अधिकार, चुनाव, शासन, बैठक या शिकायतों से संबंधित प्रश्न पूछें।"
+}
+
+};
+
+function getResponse(question, lang) {
+
+    let q = question.toLowerCase();
+
+    if (
+        q.includes("right") ||
+        q.includes("member") ||
+        q.includes("ಹಕ್ಕು") ||
+        q.includes("अधिकार")
+    ) {
+        return responses[lang].rights;
+    }
+
+    if (
+        q.includes("election") ||
+        q.includes("ಚುನಾವಣೆ") ||
+        q.includes("चुनाव")
+    ) {
+        return responses[lang].election;
+    }
+
+    if (
+        q.includes("governance") ||
+        q.includes(" ಆಡಳಿತ") ||
+        q.includes("शासन")
+    ) {
+        return responses[lang].governance;
+    }
+
+    if (
+        q.includes("complaint") ||
+        q.includes("ದೂರು") ||
+        q.includes("शिकायत")
+    ) {
+        return responses[lang].complaint;
+    }
+
+    if (
+        q.includes("meeting") ||
+        q.includes("ಸಭೆ") ||
+        q.includes("बैठक")
+    ) {
+        return responses[lang].meeting;
+    }
+
+    return responses[lang].fallback;
+}
+
+function sendMessage() {
+
+    let input = document.getElementById("question");
+    let chatbox = document.getElementById("chatbox");
+    let language = document.getElementById("language").value;
+
+    let question = input.value.trim();
+
+    if (question === "") return;
+
+    let userMessage = document.createElement("div");
+    userMessage.className = "message user";
+    userMessage.textContent = question;
+
+    chatbox.appendChild(userMessage);
+
+    let answer = getResponse(question, language);
+
+    let botMessage = document.createElement("div");
+    botMessage.className = "message bot";
+    botMessage.textContent = answer;
+
+    chatbox.appendChild(botMessage);
+
+    input.value = "";
+    chatbox.scrollTop = chatbox.scrollHeight;
+}
+
+</script>
+
+</body>
+</html>
