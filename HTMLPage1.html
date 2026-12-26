@@ -1,262 +1,547 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAHAYA - Governance Assistant</title>
+<title>SAHAYA | AI Legal Assistant</title>
 
 <style>
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
 }
 
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #eef2f7;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#d8c8ff,#c4e5ff,#fce1f1);
+    padding: 25px;
+    color: #28234d;
 }
+
+.main {
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* HEADER */
 
 header {
-    background: #173b63;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #5b4b9c20;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    background: linear-gradient(135deg,#7655e8,#38b8d5);
     color: white;
-    padding: 20px;
+    padding: 12px;
+    border-radius: 14px;
+    font-size: 23px;
+}
+
+.logo h2 {
+    color: #5941a8;
+}
+
+.logo p {
+    font-size: 11px;
+    color: #777;
+}
+
+.status {
+    color: #198b65;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
     text-align: center;
+    padding: 40px 10px 25px;
 }
 
-header h1 {
-    margin: 0;
+.hero h1 {
+    font-size: 42px;
+    color: #49358f;
 }
 
-.container {
-    max-width: 750px;
-    margin: 30px auto;
-    background: white;
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 3px 12px #0002;
+.hero h1 span {
+    color: #ed70a9;
+}
+
+.hero p {
+    margin-top: 12px;
+    color: #625d80;
+    line-height: 1.6;
+}
+
+/* MAIN LAYOUT */
+
+.layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    background: rgba(255,255,255,0.85);
+    padding: 23px;
+    border-radius: 22px;
+    box-shadow: 0 5px 20px #5b4b9c15;
+}
+
+.sidebar h3 {
+    margin-bottom: 17px;
+    color: #55439b;
+}
+
+.topic {
+    padding: 14px;
+    border-radius: 13px;
+    margin-bottom: 12px;
+    background: #f1edff;
+    cursor: pointer;
+    transition: .3s;
+    font-size: 14px;
+}
+
+.topic:hover {
+    background: #ded5ff;
+    transform: translateX(5px);
+}
+
+.topic:nth-child(3) {
+    background: #e1f5ff;
+}
+
+.topic:nth-child(4) {
+    background: #ffe8f1;
+}
+
+.topic:nth-child(5) {
+    background: #e3f8ee;
 }
 
 select {
-    padding: 10px;
     width: 100%;
-    margin-bottom: 15px;
-    border-radius: 6px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    margin-top: 10px;
+    background: white;
+    color: #49358f;
 }
 
-#chatbox {
-    height: 350px;
+/* CHAT AREA */
+
+.chat {
+    background: rgba(255,255,255,0.92);
+    border-radius: 22px;
+    padding: 22px;
+    min-height: 570px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 20px #5b4b9c20;
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.bot-avatar {
+    background: linear-gradient(135deg,#8a61e9,#41c6d5);
+    color: white;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    font-size: 23px;
+}
+
+.chat-header h3 {
+    color: #49358f;
+}
+
+.chat-header small {
+    color: #27a879;
+}
+
+/* MESSAGES */
+
+#messages {
+    flex: 1;
     overflow-y: auto;
-    border: 1px solid #ddd;
-    padding: 15px;
-    border-radius: 8px;
+    padding: 20px 5px;
+    max-height: 370px;
 }
 
 .message {
-    padding: 11px;
-    margin: 10px 0;
-    border-radius: 8px;
+    padding: 13px 16px;
+    margin-bottom: 15px;
+    border-radius: 16px;
     max-width: 85%;
-    line-height: 1.5;
-}
-
-.user {
-    background: #dcecff;
-    margin-left: auto;
+    line-height: 1.6;
+    font-size: 14px;
+    animation: appear .3s ease;
+    white-space: pre-wrap;
 }
 
 .bot {
-    background: #e8f3e9;
+    background: #f0ebff;
+    color: #40336e;
+    border-bottom-left-radius: 3px;
 }
+
+.user {
+    background: linear-gradient(135deg,#7858e6,#a16ee9);
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 3px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.typing {
+    color: #8068bb;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+/* INPUT */
 
 .input-area {
     display: flex;
-    gap: 8px;
-    margin-top: 15px;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
 }
 
-input {
+.input-area input {
     flex: 1;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    padding: 15px;
+    border-radius: 14px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-size: 14px;
+}
+
+.input-area input:focus {
+    border-color: #8864e9;
 }
 
 button {
-    background: #173b63;
-    color: white;
     border: none;
-    padding: 12px 18px;
-    border-radius: 6px;
+    padding: 13px 22px;
+    background: linear-gradient(135deg,#7655e8,#4dadd9);
+    color: white;
+    border-radius: 13px;
     cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
 }
 
 button:hover {
-    background: #245889;
+    transform: scale(1.04);
+    box-shadow: 0 5px 15px #7655e855;
 }
 
-.note {
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
     font-size: 12px;
-    color: #666;
-    margin-top: 15px;
+    color: #716b91;
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+    body {
+        padding: 12px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    header {
+        padding: 12px;
+    }
+
+    .status {
+        display: none;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<div class="main">
+
 <header>
-    <h1>SAHAYA</h1>
-    <p>Multilingual Cooperative Governance
-    and Legal Assistance Chatbot</p>
+    <div class="logo">
+        <div class="logo-icon">✦</div>
+        <div>
+            <h2>SAHAYA</h2>
+            <p>AI Governance & Legal Companion</p>
+        </div>
+    </div>
+    <div class="status">● Assistant Online</div>
 </header>
 
-<div class="container">
+<section class="hero">
+    <h1>Your Rights. Your Voice. <span>Your SAHAYA.</span></h1>
+    <p>
+        An intelligent multilingual assistant for cooperative governance,
+        legal awareness and informed decision-making.
+        <br>Ask questions. Understand your rights. Stay empowered.
+    </p>
+</section>
 
-    <h3>How can I help you?</h3>
+<div class="layout">
 
-    <label>Select Language:</label>
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <h3>✧ Explore Topics</h3>
+
+    <div class="topic" onclick="ask('What are member rights?')">
+        👥 Member Rights
+    </div>
+
+    <div class="topic" onclick="ask('Explain cooperative elections')">
+        🗳️ Elections & Voting
+    </div>
+
+    <div class="topic" onclick="ask('What is cooperative governance?')">
+        ⚖️ Governance Rules
+    </div>
+
+    <div class="topic" onclick="ask('How can I file a complaint?')">
+        📋 Complaints & Grievances
+    </div>
+
+    <div class="topic" onclick="ask('Explain general meetings')">
+        🤝 Society Meetings
+    </div>
+
+    <br>
+
+    <h3>🌐 Choose Language</h3>
 
     <select id="language">
-        <option value="en">English</option>
-        <option value="kn">Kannada</option>
-        <option value="hi">Hindi</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="kn">🇮🇳 ಕನ್ನಡ</option>
+        <option value="hi">🇮🇳 हिन्दी</option>
     </select>
 
-    <div id="chatbox">
-        <div class="message bot">
-            Hello! Welcome to SAHAYA.
-            Ask me about cooperative governance,
-            member rights, elections or legal procedures.
+</aside>
+
+<!-- CHATBOT -->
+
+<section class="chat">
+
+    <div class="chat-header">
+        <div class="bot-avatar">✦</div>
+        <div>
+            <h3>SAHAYA Assistant</h3>
+            <small>● Ready to assist you</small>
         </div>
     </div>
 
-    <div class="input-area">
-        <input type="text" id="question"
-        placeholder="Type your question here..."
-        onkeydown="if(event.key==='Enter') sendMessage()">
+    <div id="messages">
 
-        <button onclick="sendMessage()">Send</button>
+        <div class="message bot">
+            ✨ Hello! Welcome to SAHAYA!
+
+            I am your multilingual cooperative governance and legal assistance assistant.
+
+            I can help you understand:
+            • Cooperative society rules
+            • Member rights and responsibilities
+            • Elections and voting
+            • Legal procedures
+            • Complaints and grievances
+
+            What would you like to know today?
+        </div>
+
     </div>
 
-    <p class="note">
-        Disclaimer: SAHAYA provides general educational
-        information, not professional legal advice.
-        Laws vary by jurisdiction.
-    </p>
+    <div class="input-area">
+        <input
+            id="question"
+            type="text"
+            placeholder="Type your question here..."
+            onkeydown="if(event.key==='Enter') sendMessage()"
+        >
+        <button onclick="sendMessage()">➤ Send</button>
+    </div>
+
+</section>
+
+</div>
+
+<footer>
+    SAHAYA © 2026 | Promoting Ethical, Transparent & Inclusive Governance
+    <br><br>
+    Disclaimer: This prototype provides general legal information,
+    not professional legal advice.
+</footer>
 
 </div>
 
 <script>
 
-const responses = {
+const data = {
 
 en: {
-    welcome: "Welcome to SAHAYA! How can I assist you?",
-    rights: "Cooperative society members generally have rights such as participating in meetings, voting according to applicable rules, accessing permitted records and raising concerns.",
-    election: "Cooperative society elections should follow the applicable cooperative law, society bylaws and prescribed election procedures.",
-    governance: "Cooperative governance involves democratic decision-making, transparency, accountability and participation of members.",
-    complaint: "You can raise a complaint with the society's managing committee or the appropriate cooperative authority, following the applicable procedure.",
-    meeting: "General meetings allow members to discuss important matters, review activities and participate in decisions.",
-    fallback: "I could not identify your question. Please ask about member rights, elections, governance, meetings or complaints."
+rights: "Members of cooperative societies may have rights to participate in meetings, vote, access permitted records and raise concerns, subject to applicable laws and bylaws.",
+election: "Cooperative elections must follow the relevant cooperative society law, election rules and society bylaws.",
+governance: "Cooperative governance is based on democratic participation, transparency, accountability and equal treatment of members.",
+complaint: "You may submit a complaint to the managing committee or the appropriate cooperative authority according to the applicable grievance procedure.",
+meeting: "General meetings allow members to discuss important matters, review reports and participate in society decisions.",
+fallback: "I can help with cooperative society governance, member rights, elections, meetings and legal procedures. Please try asking a more specific question."
 },
 
 kn: {
-    welcome: "ಸಹಾಯಕ್ಕೆ ಸ್ವಾಗತ! ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?",
-    rights: "ಸಹಕಾರ ಸಂಘದ ಸದಸ್ಯರಿಗೆ ಸಭೆಗಳಲ್ಲಿ ಭಾಗವಹಿಸುವುದು, ಅನ್ವಯಿಸುವ ನಿಯಮಗಳ ಪ್ರಕಾರ ಮತದಾನ ಮಾಡುವುದು ಮತ್ತು ತಮ್ಮ ಅಭಿಪ್ರಾಯಗಳನ್ನು ತಿಳಿಸುವ ಹಕ್ಕುಗಳಿರಬಹುದು.",
-    election: "ಸಹಕಾರ ಸಂಘದ ಚುನಾವಣೆಗಳು ಅನ್ವಯಿಸುವ ಕಾನೂನು ಮತ್ತು ಸಂಘದ ಉಪನಿಯಮಗಳ ಪ್ರಕಾರ ನಡೆಯಬೇಕು.",
-    governance: "ಸಹಕಾರ ಸಂಘದ ಆಡಳಿತದಲ್ಲಿ ಪಾರದರ್ಶಕತೆ, ಹೊಣೆಗಾರಿಕೆ ಮತ್ತು ಸದಸ್ಯರ ಭಾಗವಹಿಸುವಿಕೆ ಮುಖ್ಯವಾಗಿದೆ.",
-    complaint: "ನೀವು ಸಂಘದ ಆಡಳಿತ ಮಂಡಳಿಗೆ ಅಥವಾ ಸಂಬಂಧಿತ ಸಹಕಾರ ಇಲಾಖೆಗೆ ನಿಯಮಾನುಸಾರ ದೂರು ಸಲ್ಲಿಸಬಹುದು.",
-    meeting: "ಸಾಮಾನ್ಯ ಸಭೆಯಲ್ಲಿ ಸದಸ್ಯರು ಪ್ರಮುಖ ವಿಷಯಗಳನ್ನು ಚರ್ಚಿಸಿ ನಿರ್ಧಾರಗಳಲ್ಲಿ ಭಾಗವಹಿಸಬಹುದು.",
-    fallback: "ದಯವಿಟ್ಟು ಸದಸ್ಯರ ಹಕ್ಕುಗಳು, ಚುನಾವಣೆ, ಆಡಳಿತ, ಸಭೆ ಅಥವಾ ದೂರುಗಳ ಬಗ್ಗೆ ಪ್ರಶ್ನಿಸಿ."
+rights: "ಸಹಕಾರ ಸಂಘದ ಸದಸ್ಯರು ಅನ್ವಯಿಸುವ ಕಾನೂನು ಮತ್ತು ಉಪನಿಯಮಗಳಿಗೆ ಒಳಪಟ್ಟು ಸಭೆಗಳಲ್ಲಿ ಭಾಗವಹಿಸುವುದು, ಮತ ಚಲಾಯಿಸುವುದು ಮತ್ತು ಅನುಮತಿಸಲಾದ ದಾಖಲೆಗಳನ್ನು ಪರಿಶೀಲಿಸುವ ಹಕ್ಕುಗಳನ್ನು ಹೊಂದಿರಬಹುದು.",
+election: "ಸಹಕಾರ ಸಂಘದ ಚುನಾವಣೆಗಳು ಸಂಬಂಧಿತ ಕಾನೂನು, ಚುನಾವಣಾ ನಿಯಮಗಳು ಮತ್ತು ಸಂಘದ ಉಪನಿಯಮಗಳ ಪ್ರಕಾರ ನಡೆಯಬೇಕು.",
+governance: "ಸಹಕಾರ ಸಂಘದ ಆಡಳಿತವು ಪ್ರಜಾಸತ್ತಾತ್ಮಕ ಭಾಗವಹಿಸುವಿಕೆ, ಪಾರದರ್ಶಕತೆ ಮತ್ತು ಹೊಣೆಗಾರಿಕೆಯನ್ನು ಆಧರಿಸಿದೆ.",
+complaint: "ಅನ್ವಯಿಸುವ ದೂರು ಪ್ರಕ್ರಿಯೆಯ ಪ್ರಕಾರ ಆಡಳಿತ ಮಂಡಳಿ ಅಥವಾ ಸಂಬಂಧಿತ ಸಹಕಾರ ಇಲಾಖೆಗೆ ದೂರು ಸಲ್ಲಿಸಬಹುದು.",
+meeting: "ಸಾಮಾನ್ಯ ಸಭೆಗಳಲ್ಲಿ ಸದಸ್ಯರು ಪ್ರಮುಖ ವಿಷಯಗಳನ್ನು ಚರ್ಚಿಸಿ ನಿರ್ಧಾರಗಳಲ್ಲಿ ಭಾಗವಹಿಸಬಹುದು.",
+fallback: "ಸದಸ್ಯರ ಹಕ್ಕುಗಳು, ಚುನಾವಣೆ, ಆಡಳಿತ, ಸಭೆಗಳು ಮತ್ತು ಕಾನೂನು ಪ್ರಕ್ರಿಯೆಗಳ ಬಗ್ಗೆ ಪ್ರಶ್ನಿಸಿ."
 },
 
 hi: {
-    welcome: "सहायता में आपका स्वागत है! मैं आपकी कैसे मदद कर सकता हूँ?",
-    rights: "सहकारी समिति के सदस्यों को बैठकों में भाग लेने, लागू नियमों के अनुसार मतदान करने और अपनी राय रखने का अधिकार हो सकता है।",
-    election: "सहकारी समिति के चुनाव संबंधित कानून और समिति के उपनियमों के अनुसार होने चाहिए।",
-    governance: "सहकारी शासन में पारदर्शिता, जवाबदेही और सदस्यों की भागीदारी महत्वपूर्ण है।",
-    complaint: "आप निर्धारित प्रक्रिया के अनुसार समिति की प्रबंधन समिति या संबंधित सहकारी विभाग में शिकायत दर्ज कर सकते हैं।",
-    meeting: "सामान्य बैठक में सदस्य महत्वपूर्ण मुद्दों पर चर्चा करते हैं और निर्णय लेने में भाग लेते हैं।",
-    fallback: "कृपया सदस्य अधिकार, चुनाव, शासन, बैठक या शिकायतों से संबंधित प्रश्न पूछें।"
+rights: "सहकारी समिति के सदस्यों को लागू कानून और उपनियमों के अधीन बैठकों में भाग लेने, मतदान करने और अनुमत अभिलेख देखने का अधिकार हो सकता है।",
+election: "सहकारी समिति के चुनाव संबंधित कानून, चुनाव नियमों और समिति के उपनियमों के अनुसार होने चाहिए।",
+governance: "सहकारी शासन लोकतांत्रिक भागीदारी, पारदर्शिता और जवाबदेही पर आधारित होता है।",
+complaint: "लागू शिकायत प्रक्रिया के अनुसार आप प्रबंधन समिति या संबंधित सहकारी विभाग में शिकायत दर्ज कर सकते हैं।",
+meeting: "सामान्य बैठक में सदस्य महत्वपूर्ण मुद्दों पर चर्चा करते हैं और निर्णयों में भाग लेते हैं।",
+fallback: "आप सदस्य अधिकार, चुनाव, शासन, बैठक और कानूनी प्रक्रियाओं के बारे में प्रश्न पूछ सकते हैं।"
 }
 
 };
 
-function getResponse(question, lang) {
+function getAnswer(question, lang) {
 
     let q = question.toLowerCase();
 
-    if (
-        q.includes("right") ||
-        q.includes("member") ||
-        q.includes("ಹಕ್ಕು") ||
-        q.includes("अधिकार")
-    ) {
-        return responses[lang].rights;
-    }
+    if (/right|member|ಹಕ್ಕು|ಸದಸ್ಯ|अधिकार|सदस्य/.test(q))
+        return data[lang].rights;
 
-    if (
-        q.includes("election") ||
-        q.includes("ಚುನಾವಣೆ") ||
-        q.includes("चुनाव")
-    ) {
-        return responses[lang].election;
-    }
+    if (/election|vote|ಚುನಾವಣೆ|ಮತ|चुनाव|मतदान/.test(q))
+        return data[lang].election;
 
-    if (
-        q.includes("governance") ||
-        q.includes(" ಆಡಳಿತ") ||
-        q.includes("शासन")
-    ) {
-        return responses[lang].governance;
-    }
+    if (/governance| ಆಡಳಿತ|ಪಾರದರ್ಶಕತೆ|शासन|पारदर्शिता/.test(q))
+        return data[lang].governance;
 
-    if (
-        q.includes("complaint") ||
-        q.includes("ದೂರು") ||
-        q.includes("शिकायत")
-    ) {
-        return responses[lang].complaint;
-    }
+    if (/complaint|grievance|ದೂರು|शिकायत/.test(q))
+        return data[lang].complaint;
 
-    if (
-        q.includes("meeting") ||
-        q.includes("ಸಭೆ") ||
-        q.includes("बैठक")
-    ) {
-        return responses[lang].meeting;
-    }
+    if (/meeting|ಸಭೆ|बैठक/.test(q))
+        return data[lang].meeting;
 
-    return responses[lang].fallback;
+    return data[lang].fallback;
+}
+
+function addMessage(text, type) {
+
+    const messages = document.getElementById("messages");
+
+    const div = document.createElement("div");
+
+    div.className = "message " + type;
+
+    div.textContent = text;
+
+    messages.appendChild(div);
+
+    messages.scrollTop = messages.scrollHeight;
 }
 
 function sendMessage() {
 
-    let input = document.getElementById("question");
-    let chatbox = document.getElementById("chatbox");
-    let language = document.getElementById("language").value;
+    const input = document.getElementById("question");
 
-    let question = input.value.trim();
+    const question = input.value.trim();
 
-    if (question === "") return;
+    if (!question) return;
 
-    let userMessage = document.createElement("div");
-    userMessage.className = "message user";
-    userMessage.textContent = question;
-
-    chatbox.appendChild(userMessage);
-
-    let answer = getResponse(question, language);
-
-    let botMessage = document.createElement("div");
-    botMessage.className = "message bot";
-    botMessage.textContent = answer;
-
-    chatbox.appendChild(botMessage);
+    addMessage(question, "user");
 
     input.value = "";
-    chatbox.scrollTop = chatbox.scrollHeight;
+
+    const lang = document.getElementById("language").value;
+
+    const messages = document.getElementById("messages");
+
+    const typing = document.createElement("div");
+
+    typing.className = "typing";
+
+    typing.textContent = "SAHAYA is thinking...";
+
+    messages.appendChild(typing);
+
+    messages.scrollTop = messages.scrollHeight;
+
+    setTimeout(() => {
+
+        typing.remove();
+
+        const answer = getAnswer(question, lang);
+
+        addMessage(answer, "bot");
+
+    }, 800);
+
+}
+
+function ask(question) {
+
+    document.getElementById("question").value = question;
+
+    sendMessage();
+
 }
 
 </script>
